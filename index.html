@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Railway Ticket Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f5ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #003366;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0055aa;
+    }
+    .ticket {
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #003366;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚆 Advanced Railway Ticket Booking System</h1>
+  </header>
+  <div class="container">
+    <h2>Fill Passenger Details</h2>
+    <form id="bookingForm">
+      <label>Passenger Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" required>
+
+      <label>Gender:</label>
+      <select id="gender" required>
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Source Station:</label>
+      <input type="text" id="source" required>
+
+      <label>Destination Station:</label>
+      <input type="text" id="destination" required>
+
+      <label>Train:</label>
+      <select id="train" required>
+        <option value="">Select Train</option>
+        <option value="Express 101">Express 101</option>
+        <option value="Superfast 202">Superfast 202</option>
+        <option value="Rajdhani 303">Rajdhani 303</option>
+        <option value="Shatabdi 404">Shatabdi 404</option>
+      </select>
+
+      <label>Class:</label>
+      <select id="class" required>
+        <option value="">Select Class</option>
+        <option value="First Class">First Class</option>
+        <option value="AC Sleeper">AC Sleeper</option>
+        <option value="Sleeper">Sleeper</option>
+        <option value="General">General</option>
+      </select>
+
+      <label>Date of Journey:</label>
+      <input type="date" id="date" required>
+
+      <label>Number of Tickets:</label>
+      <input type="number" id="tickets" min="1" max="10" required>
+
+      <button type="submit">Book Ticket</button>
+    </form>
+
+    <div id="ticketOutput" class="ticket" style="display:none;"></div>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      let gender = document.getElementById("gender").value;
+      let source = document.getElementById("source").value;
+      let destination = document.getElementById("destination").value;
+      let train = document.getElementById("train").value;
+      let travelClass = document.getElementById("class").value;
+      let date = document.getElementById("date").value;
+      let tickets = parseInt(document.getElementById("tickets").value);
+
+      // Base fares
+      let farePerTicket = 0;
+      switch(travelClass){
+        case "First Class": farePerTicket = 1000; break;
+        case "AC Sleeper": farePerTicket = 700; break;
+        case "Sleeper": farePerTicket = 400; break;
+        case "General": farePerTicket = 200; break;
+        default: farePerTicket = 300;
+      }
+
+      let totalFare = farePerTicket * tickets;
+
+      // Generate random PNR
+      let pnr = "PNR" + Math.floor(Math.random() * 900000 + 100000);
+
+      let ticketInfo = `
+        <h2>🎫 Ticket Confirmation</h2>
+        <p><b>PNR:</b> ${pnr}</p>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Age:</b> ${age}</p>
+        <p><b>Gender:</b> ${gender}</p>
+        <p><b>From:</b> ${source} → <b>To:</b> ${destination}</p>
+        <p><b>Train:</b> ${train}</p>
+        <p><b>Class:</b> ${travelClass}</p>
+        <p><b>Date:</b> ${date}</p>
+        <p><b>Tickets:</b> ${tickets}</p>
+        <p><b>Total Fare:</b> ₹${totalFare}</p>
+        <h3 style="color:green;">✅ Booking Successful!</h3>
+      `;
+
+      document.getElementById("ticketOutput").style.display = "block";
+      document.getElementById("ticketOutput").innerHTML = ticketInfo;
+    });
+  </script>
+</body>
+</html>
